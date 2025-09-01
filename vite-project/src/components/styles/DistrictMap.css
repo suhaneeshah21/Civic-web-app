@@ -1,0 +1,304 @@
+.district-map {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.map-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.map-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.map-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.map-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.zoom-button {
+  padding: 0.5rem;
+  color: #9ca3af;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.zoom-button:hover {
+  color: #4b5563;
+}
+
+.zoom-icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.navigation-icon {
+  height: 1rem;
+  width: 1rem;
+  color: #2563eb;
+}
+
+.map-container {
+  position: relative;
+  overflow: hidden;
+  height: 500px;
+}
+
+.map-background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, #dcfce7, #dbeafe);
+  transition: transform 0.3s ease;
+}
+
+.district-boundary {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  border: 2px dashed #9ca3af;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.district-center {
+  position: absolute;
+  top: 33.333333%;
+  left: 33.333333%;
+  width: 33.333333%;
+  height: 33.333333%;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+  background-color: rgba(239, 246, 255, 0.3);
+}
+
+.road-vertical {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.25rem;
+  height: 100%;
+  background-color: #9ca3af;
+  transform: translateX(-50%);
+}
+
+.road-horizontal {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0.25rem;
+  background-color: #9ca3af;
+  transform: translateY(-50%);
+}
+
+.road-diagonal-1 {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  width: 75%;
+  height: 0.125rem;
+  background-color: #d1d5db;
+}
+
+.road-diagonal-2 {
+  position: absolute;
+  top: 75%;
+  left: 25%;
+  width: 75%;
+  height: 0.125rem;
+  background-color: #d1d5db;
+}
+
+.marker-container {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.marker-container:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.marker {
+  position: relative;
+  border-radius: 50%;
+  padding: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 2px solid white;
+}
+
+.marker-icon {
+  height: 1rem;
+  width: 1rem;
+  color: white;
+}
+
+.marker-red {
+  background-color: #ef4444;
+}
+
+.marker-yellow {
+  background-color: #eab308;
+}
+
+.marker-green {
+  background-color: #22c55e;
+}
+
+.marker-purple {
+  background-color: #a855f7;
+}
+
+.marker-gray {
+  background-color: #6b7280;
+}
+
+.critical-indicator {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: #dc2626;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.marker-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.25rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.marker-container:hover .marker-tooltip {
+  opacity: 1;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+}
+
+.legend-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.legend-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.legend-red {
+  background-color: #ef4444;
+}
+
+.legend-yellow {
+  background-color: #eab308;
+}
+
+.legend-green {
+  background-color: #22c55e;
+}
+
+.legend-purple {
+  background-color: #a855f7;
+}
+
+.legend-label {
+  color: #374151;
+}
+
+.legend-count {
+  margin-left: auto;
+  color: #6b7280;
+}
+
+.live-indicator-map {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+}
+
+.live-indicator-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.live-dot-map {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.live-indicator-content span {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
